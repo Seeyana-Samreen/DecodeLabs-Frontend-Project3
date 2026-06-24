@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow � Smart Productivity Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="header">
+        <div class="container header-inner">
+          <a class="brand" href="#home">FocusFlow</a>
+          <button class="nav-toggle" id="navToggle" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <nav class="nav-links" id="siteMenu">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#tasks">Features</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#faq">Contact</a>
+          </nav>
+          <button class="theme-switch" id="themeToggle" aria-label="Toggle theme">
+            <span class="theme-icon">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero section" id="home">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow">Productivity reimagined</span>
+              <h1>Transform The Way You Manage Your Productivity</h1>
+              <p>
+                FocusFlow helps you organize tasks, track progress, and build better productivity habits through a seamless interactive experience.
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#tasks">Start Managing</a>
+                <a class="button button-secondary" href="#features">Explore Features</a>
+              </div>
+            </div>
+            <div class="hero-panel glass-card">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-label">Live task summary</p>
+                  <h2>FocusFlow Dashboard</h2>
+                </div>
+                <span class="status-pill">Active</span>
+              </div>
+              <div class="dashboard-preview">
+                <div class="preview-row">
+                  <div class="preview-block">
+                    <span>Total Tasks</span>
+                    <strong id="totalTasks">24</strong>
+                  </div>
+                  <div class="preview-block">
+                    <span>Completed</span>
+                    <strong id="completedTasks">18</strong>
+                  </div>
+                </div>
+                <div class="preview-row">
+                  <div class="preview-block soft">
+                    <span>Pending</span>
+                    <strong id="pendingTasks">6</strong>
+                  </div>
+                  <div class="preview-block soft">
+                    <span>Productivity</span>
+                    <strong id="productivityScore">85%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="analytics" class="anchor-offset"></div>
+        <section class="section dashboard-overview" id="dashboard">
+          <div class="container section-heading">
+            <span class="eyebrow">Dashboard Preview</span>
+            <h2>Live productivity metrics powered by interactions</h2>
+            <p>Every task update is reflected instantly in your smart dashboard.</p>
+          </div>
+          <div class="container metrics-grid">
+            <div class="metric-card">
+              <p>Total Tasks</p>
+              <strong id="metricTotal">24</strong>
+            </div>
+            <div class="metric-card">
+              <p>Completed</p>
+              <strong id="metricCompleted">18</strong>
+            </div>
+            <div class="metric-card">
+              <p>Pending</p>
+              <strong id="metricPending">6</strong>
+            </div>
+            <div class="metric-card">
+              <p>Productivity Score</p>
+              <strong id="metricProductivity">85%</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="section tasks-section" id="tasks">
+          <div class="container task-grid">
+            <article class="glass-card task-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">Interactive Task Manager</span>
+                  <h2>Build your task flow with instant updates</h2>
+                </div>
+                <span class="chip">Work � Learning � Personal</span>
+              </div>
+              <form id="taskForm" class="task-form">
+                <label class="form-group">
+                  <span>Task name</span>
+                  <input id="taskTitle" type="text" placeholder="Enter a new task" required />
+                </label>
+                <label class="form-group">
+                  <span>Category</span>
+                  <select id="taskCategory">
+                    <option value="Work">Work</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Personal">Personal</option>
+                  </select>
+                </label>
+                <button type="submit" class="button button-primary">Add Task</button>
+              </form>
+              <div class="task-summary">
+                <p id="taskSummary">Manage tasks with complete, delete, and status updates in one streamlined workflow.</p>
+              </div>
+              <div id="taskList" class="task-list"></div>
+            </article>
+
+            <article class="glass-card highlight-panel">
+              <span class="eyebrow">Productivity Analytics</span>
+              <h2>Progress insights that respond instantly</h2>
+              <p>Visualize focus time, weekly growth, and completed goals with smooth animated bars.</p>
+              <div class="progress-widget">
+                <div class="progress-row">
+                  <div>
+                    <p>Weekly Progress</p>
+                    <strong id="weeklyProgressValue">72%</strong>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="weeklyProgressBar" style="width: 72%"></div>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div>
+                    <p>Focus Time</p>
+                    <strong id="focusTimeValue">68%</strong>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="focusTimeBar" style="width: 68%"></div>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div>
+                    <p>Goals Completed</p>
+                    <strong id="goalsValue">82%</strong>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="goalsBar" style="width: 82%"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section quote-section" id="features">
+          <div class="container quote-card glass-card">
+            <div>
+              <span class="eyebrow">Daily Inspiration</span>
+              <h2>Fuel your focus with a smart quote</h2>
+              <p id="quoteText">Small consistent actions create remarkable results.</p>
+            </div>
+            <button class="button button-secondary" id="quoteButton">Generate Quote</button>
+          </div>
+        </section>
+
+        <section class="section faq-section" id="faq">
+          <div class="container section-heading">
+            <span class="eyebrow">Interactive FAQ</span>
+            <h2>Answers for every productivity question</h2>
+          </div>
+          <div class="container faq-grid">
+            <div class="faq-card glass-card">
+              <button class="faq-toggle active">
+                <span>What is FocusFlow?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel open">
+                <p>FocusFlow is a smart productivity experience that blends task management, analytics, and daily inspiration with elegant interactive design.</p>
+              </div>
+            </div>
+            <div class="faq-card glass-card">
+              <button class="faq-toggle">
+                <span>How does task tracking work?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>Tasks are created dynamically, updated in real time, and reflected across dashboard metrics for instant progress tracking.</p>
+              </div>
+            </div>
+            <div class="faq-card glass-card">
+              <button class="faq-toggle">
+                <span>Why use interactive productivity tools?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                <p>Interactive tools make it easier to stay motivated, track progress visually, and adapt your workflow with meaningful feedback.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <p>Designed and developed as an Interactive Web Experience using HTML, CSS and JavaScript.</p>
+          <div class="footer-meta">
+            <div class="social-links">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="Twitter">tw</a>
+              <a href="#" aria-label="GitHub">gh</a>
+            </div>
+            <p>&copy; 2026 FocusFlow. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
